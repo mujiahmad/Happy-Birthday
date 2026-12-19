@@ -1,0 +1,441 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --pink: #cc5f8c;
+  --green: #6a8232;
+  --green-dark: #566a27;
+}
+
+body {
+  font-family: 'Gaegu', cursive;
+  background: var(--green);
+  color: #fff;
+}
+
+/* ---------- Layar amplop ---------- */
+.intro {
+  min-height: 100vh;
+  background: var(--pink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.intro h1 {
+  font-family: 'Lora', serif;
+  font-weight: 400;
+  font-size: 2rem;
+}
+
+.sub {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  margin-bottom: 40px;
+}
+
+.envelope {
+  position: relative;
+  width: 260px;
+  height: 170px;
+  background: var(--green);
+  transform: rotate(-8deg);
+  perspective: 600px;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, .25);
+  transition: transform .3s;
+}
+
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--green-dark);
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+  transform-origin: top;
+  transition: transform .6s;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+.seal {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--pink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  z-index: 2;
+  transition: opacity .4s;
+}
+
+.envelope.open .seal {
+  opacity: 0;
+}
+
+.hint {
+  margin-top: 50px;
+  font-size: 1rem;
+  opacity: .9;
+}
+
+/* ---------- Bagian kartu ---------- */
+.card {
+  position: relative;
+  min-height: 100vh;
+  background: var(--green);
+  padding: 110px 24px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* garis "lelehan" di atas kartu */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  background:
+    radial-gradient(ellipse 14px 28px at 25px 20px, var(--pink) 97%, transparent) 0 0 / 50px 50px repeat-x,
+    linear-gradient(var(--pink), var(--pink)) 0 0 / 100% 20px no-repeat;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.photo-wrap {
+  position: relative;
+  width: 140px;
+  height: 140px;
+}
+
+.photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid #fff;
+}
+
+.balloon {
+  position: absolute;
+  font-size: 2.2rem;
+}
+.b1 { top: -20px; left: -25px; }
+.b2 { top: -10px; right: -25px; }
+
+.card h2 {
+  font-size: 3rem;
+  line-height: 1.1;
+  letter-spacing: 3px;
+  text-align: left;
+}
+
+.letter {
+  max-width: 520px;
+  text-align: left;
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.letter p {
+  margin-bottom: 18px;
+}
+
+.sign {
+  text-align: right;
+  margin-top: 30px;
+}
+/* ---------- Toples catatan ---------- */
+.notes {
+  position: relative;
+  min-height: 100vh;
+  background: var(--pink);
+  padding: 110px 24px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* garis "lelehan" hijau di atas */
+.notes::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  background:
+    radial-gradient(ellipse 14px 28px at 25px 20px, var(--green) 97%, transparent) 0 0 / 50px 50px repeat-x,
+    linear-gradient(var(--green), var(--green)) 0 0 / 100% 20px no-repeat;
+}
+
+.notes h3 {
+  font-family: 'Lora', serif;
+  font-weight: 400;
+  font-size: 2rem;
+}
+
+.note-sub {
+  font-size: 1.1rem;
+  margin: 8px 0 40px;
+}
+
+.jar-wrap {
+  position: relative;
+  width: 180px;
+  margin-bottom: 30px;
+}
+
+.jar-lid {
+  width: 70px;
+  height: 22px;
+  background: var(--green);
+  border-radius: 6px 6px 0 0;
+  margin: 0 auto;
+}
+
+.jar {
+  position: relative;
+  width: 180px;
+  height: 260px;
+  background: rgba(255, 255, 255, .22);
+  border: 3px solid rgba(255, 255, 255, .6);
+  border-radius: 30px 30px 24px 24px;
+  overflow: hidden;
+}
+
+.tile {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, .2);
+}
+
+.tile.green { background: var(--green); }
+
+.btn {
+  font-family: 'Gaegu', cursive;
+  font-weight: 700;
+  font-size: 1.2rem;
+  background: var(--green);
+  color: #fff;
+  border: none;
+  padding: 10px 28px;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+.btn:hover { filter: brightness(1.1); }
+
+/* ---------- Popup catatan ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 10;
+}
+
+.modal.show { display: flex; }
+
+.modal-box {
+  position: relative;
+  background: #fbf4ea;
+  color: #3b3b3b;
+  width: 100%;
+  max-width: 320px;
+  padding: 30px 24px 24px;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.modal-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 10px;
+  border-radius: 12px;
+  background: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+}
+
+.modal-box h4 {
+  font-family: 'Lora', serif;
+  font-weight: 400;
+  font-size: 1.3rem;
+  color: var(--green-dark);
+  margin-bottom: 8px;
+}
+
+.modal-box p {
+  font-size: 1.2rem;
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  color: #777;
+  cursor: pointer;
+}
+
+/* ---------- Pemutar musik ---------- */
+.player {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(30, 40, 20, .85);
+  backdrop-filter: blur(6px);
+  padding: 8px 10px;
+  border-radius: 40px;
+  z-index: 5;
+  max-width: 240px;
+}
+
+.disc {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #111 28%, #333 30%, #111 60%);
+  border: 2px solid rgba(255, 255, 255, .3);
+}
+
+.disc.spin {
+  animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  min-width: 0;
+}
+
+.info strong {
+  font-size: .95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.info span {
+  font-size: .8rem;
+  opacity: .7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.play-btn {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--pink);
+  color: #fff;
+  font-size: .9rem;
+  cursor: pointer;
+}
+
+/* ---------- Animasi ---------- */
+body.locked {
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* amplop bergoyang pelan */
+.envelope:not(.open) {
+  animation: floaty 3s ease-in-out infinite;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: rotate(-8deg) translateY(0); }
+  50%      { transform: rotate(-6deg) translateY(-10px); }
+}
+
+/* muncul saat discroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: none;
+}
+
+/* foto membal masuk */
+.photo-wrap.reveal {
+  transform: scale(.4) rotate(-12deg);
+  transition: opacity .6s ease, transform .9s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.photo-wrap.reveal.show {
+  transform: none;
+}
+
+/* balon melayang */
+.balloon {
+  animation: bob 3s ease-in-out infinite;
+}
+
+.b2 { animation-delay: 1.2s; }
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untuk Kamu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital@0;1&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <section class="intro" id="intro">
+    <h1>i have something</h1>
+    <p class="sub">for you.</p>
+
+    <div class="envelope" id="envelope">
+      <div class="flap"></div>
+      <div class="seal">♥</div>
+    </div>
+
+    <p class="hint">tap the envelope<br>to open</p>
+  </section>
+
+ <section class="card" id="card">
+
+  <div class="title-row">
+    <div class="photo-wrap">
+      <span class="balloon b1">🎈</span>
+      <span class="balloon b2">🎈</span>
+      <img src="assets/foto.jpeg.jpeg" alt="foto">
+    </div>
+    <h2>HAPPY<br>BIRTHDAY</h2>
+  </div>
+
+  <div class="letter">
+    <p>Dear you,</p>
+    <p>Happy birthday! Hai Selamat ulang tahun ya Ners Fatya Rahmawati.</p>
+    <p>Gimana Kabarnya kamu pasti capek habis pulang kuliah ya, habis selesai uas pertama?.</p>
+    <p>Tetap semangat ya. Kamu Hebat Kamu Kuat Aku yakin pasti kamu bisa.</p>
+    <p class="sign">With love,<br>someone</p>
+  </div>
+
+<  </section>
+
+  <section class="notes" id="notes">
+    <h3>Little notes, just for you</h3>
+    <p class="note-sub">give it a little shake,<br>or tap them one by one.</p>
+
+    <div class="jar-wrap">
+      <div class="jar-lid"></div>
+      <div class="jar" id="jar"></div>
+    </div>
+
+    <button class="btn" id="shake">Shake it!</button>
+  </section>
+
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <button class="close" id="close">×</button>
+      <div class="modal-icon" id="mIcon"></div>
+      <h4 id="mTitle"></h4>
+      <p id="mText"></p>
+      <button class="btn" id="again">Shake again!</button>
+    </div>
+  </div>
+
+    <div class="player" id="player">
+    <div class="disc" id="disc"></div>
+    <div class="info">
+      <strong>Always</strong>
+      <span>YOUUU</span>
+    </div>
+    <button class="play-btn" id="playBtn">▶</button>
+  </div>
+
+  <audio id="music" src="assets/lagu.mp3.mp3" loop></audio>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
